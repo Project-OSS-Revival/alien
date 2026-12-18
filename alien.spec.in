@@ -23,12 +23,12 @@ This is a tool only suitable for binary packages.
 rm -rf /tmp/alien-@version@.build
 
 %install
-perl Makefile.PL PREFIX=$RPM_BUILD_ROOT/usr
+perl Makefile.PL INSTALLDIRS=vendor
 make
-make pure_install VARPREFIX=$RPM_BUILD_ROOT
+make pure_install DESTDIR=$RPM_BUILD_ROOT VARPREFIX=$RPM_BUILD_ROOT
 find $RPM_BUILD_ROOT -not -type d -printf "/%%P\n" | \
 	sed '/\/man\//s/$/\*/' > manifest
 
 %files -f manifest
 %defattr(-,root,root)
-%doc debian/changelog GPL README alien.lsm
+%doc ChangeLog GPL README alien.lsm
